@@ -1,14 +1,10 @@
 package com.avb.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
 
 @Data
 @Builder
@@ -20,4 +16,12 @@ public class Company{
     private String name;
     private double budget;
     Integer[] usersId;
+
+    public Integer[] getUsersId(){
+        return usersId;
+    }
+
+    public void setUsersId(Integer[] usersId){
+        this.usersId = usersId;
+    }
 }

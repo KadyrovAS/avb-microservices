@@ -12,7 +12,6 @@
 
     <artifactId>discovery-service</artifactId>
     <name>DISCOVERY SERVICE</name>
-    <description>DISCOVERY SERVICE</description>
 
     <dependencies>
         <dependency>
