@@ -22,7 +22,7 @@ public class Company{
     private double budget;
     Integer[] usersId;
 
-    public Integer getId(){
-        return this.id;
-    }
+//    public Integer getId(){
+//        return this.id;
+//    }
 }

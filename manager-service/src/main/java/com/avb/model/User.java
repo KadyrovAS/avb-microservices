@@ -16,11 +16,11 @@ public class User{
     private String phoneNumber;
     private Integer companyId;
 
-    public Integer getId(){
-        return this.id;
-    }
+//    public Integer getId(){
+//        return this.id;
+//    }
 
-    public Integer getCompanyId(){
-        return this.companyId;
-    }
+//    public Integer getCompanyId(){
+//        return this.companyId;
+//    }
 }

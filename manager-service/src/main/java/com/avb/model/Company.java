@@ -17,11 +17,11 @@ public class Company{
     private double budget;
     Integer[] usersId;
 
-    public Integer[] getUsersId(){
-        return usersId;
-    }
+//    public Integer[] getUsersId(){
+//        return usersId;
+//    }
 
-    public void setUsersId(Integer[] usersId){
-        this.usersId = usersId;
-    }
+//    public void setUsersId(Integer[] usersId){
+//        this.usersId = usersId;
+//    }
 }
