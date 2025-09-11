@@ -27,11 +27,6 @@ public class UserService{
 
     public User addUser(User user) {
         Company company = companyService.getCompanyById(user.getCompanyId());
-        if (company == null){
-            return null;
-        }
-//        logger.info("addUser: " + user);
-
         user = restTemplate.postForObject(
                 URL_USERS,
                 user,
@@ -43,6 +38,7 @@ public class UserService{
     }
 
     public User[] getAllUsers() {
+        logger.info("getAllUsers");
         return restTemplate.getForObject(
                 URL_USERS,
                 User[].class
@@ -50,43 +46,40 @@ public class UserService{
     }
 
     public User getUserById(Integer id) {
-        try {
-            return restTemplate.getForObject(
-                    URL_USERS + "/" + id,
-                    User.class
-            );
-        } catch (HttpClientErrorException.NotFound e) {
-            return null;
-        }
+        return restTemplate.getForObject(
+                URL_USERS + "/" + id,
+                User.class
+        );
     }
 
     public User deleteUserById(Integer id) {
         User user = getUserById(id);
-        if (user == null) {
-            return null;
-        }
         restTemplate.delete(URL_USERS + "/" + id);
         deleteUserFromCompany(user);
         return user;
     }
 
-    private void deleteUserFromCompany(User user){
+    private void deleteUserFromCompany(User user) {
         Company company = companyService.getCompanyById(user.getCompanyId());
-
-        if (company != null){
-            Integer[] usersId = company.getUsersId();
-            company.setUsersId(
-                    Arrays.stream(usersId)
-                            .filter(userId->!userId.equals((user.getId())))
-                            .toArray(Integer[]::new)
-            );
-            companyService.editCompany(company);
-        }
+        Integer[] usersId = company.getUsersId();
+        company.setUsersId(
+                Arrays.stream(usersId)
+                        .filter(userId -> !userId.equals((user.getId())))
+                        .toArray(Integer[]::new)
+        );
+        companyService.editCompany(company);
     }
 
-    private void addUserToCompany(Company company, User user){
-        for (Integer id: company.getUsersId()){
-            if (id == user.getId()){
+    private void addUserToCompany(User user) {
+        Integer companyId = user.getCompanyId();
+        Company company = companyService.getCompanyById(companyId);
+
+        addUserToCompany(company, user);
+    }
+
+    private void addUserToCompany(Company company, User user) {
+        for (Integer id : company.getUsersId()) {
+            if (id == user.getId()) {
                 return;
             }
         }
@@ -103,12 +96,20 @@ public class UserService{
     }
 
     public User editUser(User user) {
+        logger.info("Service editUser user: {}", user);
+        User userOld = getUserById(user.getId());
+
+        if (!user.getCompanyId().equals(userOld.getCompanyId())) {
+            deleteUserFromCompany(userOld);
+            addUserToCompany(user);
+        }
+
         ResponseEntity<User> response = restTemplate.exchange(
                 URL_USERS,
                 HttpMethod.PUT,
                 new HttpEntity<>(user),
                 User.class
         );
-        return response.getStatusCode().value() == 200 ? response.getBody() : null;
+        return response.getBody();
     }
 }

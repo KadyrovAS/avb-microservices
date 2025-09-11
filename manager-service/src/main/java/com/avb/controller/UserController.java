@@ -3,6 +3,8 @@ package com.avb.controller;
 import com.avb.model.User;
 import com.avb.service.CompanyService;
 import com.avb.service.UserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/user")
 public class UserController{
-
+    private static final Logger logger = LoggerFactory.getLogger(CompanyController.class);
 
     @Autowired
     private UserService service;
@@ -25,31 +27,30 @@ public class UserController{
     @PostMapping
     public ResponseEntity<User> addUser(@RequestBody User user){
         User userCreated = service.addUser(user);
-
-        return userCreated == null ? ResponseEntity.badRequest().build(): ResponseEntity.ok(userCreated);
+        return ResponseEntity.ok(userCreated);
     }
 
     @GetMapping
     public ResponseEntity<List<User>> getAllCompanies(){
         User[] users = service.getAllUsers();
-        return users.length == 0 ? ResponseEntity.notFound().build() : ResponseEntity.ok(Arrays.asList(users));
+        return ResponseEntity.ok(Arrays.asList(users));
     }
 
     @GetMapping("{id}")
     public ResponseEntity<User>getUserById(@PathVariable Integer id){
             User user = service.getUserById(id);
-            return user == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(user);
+            return ResponseEntity.ok(user);
         }
 
     @DeleteMapping("{id}")
     public ResponseEntity<User> deleteUserById(@PathVariable Integer id){
         User user = service.deleteUserById(id);
-        return user == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(user);
+        return ResponseEntity.ok(user);
     }
 
     @PutMapping
     public ResponseEntity<User> editUser(@RequestBody User user){
         User userAfterEdit = service.editUser(user);
-        return userAfterEdit == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(user);
+        return ResponseEntity.ok(user);
     }
 }

@@ -1,6 +1,7 @@
 package com.avb.controller;
 
 import com.avb.model.Company;
+import com.avb.model.CompanyException;
 import com.avb.service.CompanyService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,31 +19,38 @@ public class CompanyController{
     private CompanyService service;
 
     @GetMapping
-    public List<Company> getCompanies(){
-        return service.findAllCompanies();
+    public ResponseEntity<List<Company>> getCompanies() {
+        List<Company> companies = service.findAllCompanies();
+        if (companies.size() == 0) {
+            throw new CompanyException("404", "There are no companies in the database!");
+        }
+        return ResponseEntity.ok(companies);
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<Company> getCompany(@PathVariable Integer id){
+    public ResponseEntity<Company> getCompany(@PathVariable Integer id) {
         Company company = service.findById(id);
-        return company == null ? ResponseEntity.notFound().build(): ResponseEntity.ok(company);
+        if (company == null) {
+            throw new CompanyException("404", "There is no company with id = " + id + "  in the database!");
+        }
+        return ResponseEntity.ok(company);
     }
 
     @PostMapping
-    public Company addCompany(@RequestBody Company company){
-        service.add(company);
-        return company;
+    public ResponseEntity<Company> addCompany(@RequestBody Company company) {
+        service.addCompany(company);
+        return ResponseEntity.ok(company);
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Company> deleteCompany(@PathVariable int id){
-        Company company = service.delete(id);
-        return company == null ? ResponseEntity.notFound().build(): ResponseEntity.ok(company);
+    public ResponseEntity<Company> deleteCompany(@PathVariable int id) {
+        Company company = service.deleteCompany(id);
+        return ResponseEntity.ok(company);
     }
 
     @PutMapping
-    public ResponseEntity<Company> editCompany(@RequestBody Company company){
-        Company com = service.edit(company);
-        return com == null ? ResponseEntity.notFound().build(): ResponseEntity.ok(company);
+    public ResponseEntity<Company> editCompany(@RequestBody Company company) {
+        Company com = service.editCompany(company);
+        return ResponseEntity.ok(company);
     }
 }

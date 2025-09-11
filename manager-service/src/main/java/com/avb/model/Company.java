@@ -16,12 +16,4 @@ public class Company{
     private String name;
     private double budget;
     Integer[] usersId;
-
-//    public Integer[] getUsersId(){
-//        return usersId;
-//    }
-
-//    public void setUsersId(Integer[] usersId){
-//        this.usersId = usersId;
-//    }
 }

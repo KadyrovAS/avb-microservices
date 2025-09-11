@@ -1,18 +1,24 @@
 package com.avb.service;
 
+import com.avb.controller.CompanyController;
 import com.avb.model.Company;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
+
+import java.util.Arrays;
+import java.util.List;
 
 @Service
 public class CompanyService{
     private final String URL_Company = "http://companies/api";
     private final String URL_USERS = "http://users/api";
+
+    private static final Logger logger = LoggerFactory.getLogger(CompanyController.class);
 
     @Autowired
     private RestTemplate restTemplate;
@@ -33,23 +39,16 @@ public class CompanyService{
     }
 
     public Company getCompanyById(Integer id) {
-        try {
             return restTemplate.getForObject(
                     URL_Company + "/" + id,
                     Company.class
             );
-        } catch (HttpClientErrorException.NotFound e) {
-            return null;
-        }
     }
 
     public Company deleteCompanyById(Integer id) {
         Company company = getCompanyById(id);
-        if (company == null) {
-            return null;
-        }
-        restTemplate.delete(URL_Company + "/" + id);
         restTemplate.delete(URL_USERS + "/company/" + id);
+        restTemplate.delete(URL_Company + "/" + id);
         return company;
     }
 
@@ -60,6 +59,6 @@ public class CompanyService{
                 new HttpEntity<>(company),
                 Company.class
         );
-        return response.getStatusCode().value() == 200 ? response.getBody() : null;
+        return response.getBody();
     }
 }
