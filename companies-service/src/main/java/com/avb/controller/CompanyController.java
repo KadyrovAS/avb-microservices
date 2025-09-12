@@ -51,6 +51,6 @@ public class CompanyController{
     @PutMapping
     public ResponseEntity<Company> editCompany(@RequestBody Company company) {
         Company com = service.editCompany(company);
-        return ResponseEntity.ok(company);
+        return ResponseEntity.ok(com);
     }
 }

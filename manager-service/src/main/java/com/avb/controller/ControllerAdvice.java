@@ -1,7 +1,6 @@
 package com.avb.controller;
 
 import com.avb.model.AbsenceError;
-import lombok.Data;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -12,14 +11,16 @@ import org.springframework.web.client.HttpClientErrorException;
 public class ControllerAdvice{
 
     @ExceptionHandler(HttpClientErrorException.NotFound.class)
-    public ResponseEntity<AbsenceError> handleException(HttpClientErrorException.NotFound e) {
+    public ResponseEntity<AbsenceError> handleExceptionNotFound(HttpClientErrorException.NotFound e) {
         AbsenceError error = new AbsenceError(e.getResponseBodyAsString());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        HttpStatus status = HttpStatus.valueOf(Integer.parseInt(error.getCode()));
+        return ResponseEntity.status(status).body(error);
+    }
+    @ExceptionHandler(HttpClientErrorException.Forbidden.class)
+    public ResponseEntity<AbsenceError> handleExceptionForbidden(HttpClientErrorException.Forbidden e) {
+        AbsenceError error = new AbsenceError(e.getResponseBodyAsString());
+        HttpStatus status = HttpStatus.valueOf(Integer.parseInt(error.getCode()));
+        return ResponseEntity.status(status).body(error);
     }
 
-    @Data
-    private static class ErrorResponse {
-        private String code;
-        private String message;
-    }
 }

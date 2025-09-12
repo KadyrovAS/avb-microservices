@@ -52,7 +52,6 @@ public class UserService{
         List<User> users = repository.findByCompanyId(id);
 
         for (User user : users) {
-            logger.info("deleteUser user = {}", user);
             deleteUser(user.getId());
         }
         return users;
@@ -63,5 +62,18 @@ public class UserService{
             throw new UserException("404", "There is no user with id = " + user.getId() + " in the database!");
         }
         return repository.save(user);
+    }
+
+    public void checkUsers(Integer companyId, List<Integer> usersId) {
+        for (Integer id : usersId) {
+            User user = findById(id);
+            if (user == null) {
+                throw new UserException("404", "There is no user with id = " + id + " in the database!");
+            } else if (user != null && user.getCompanyId() != companyId) {
+                throw new UserException("403", "The user with id = " +
+                        id +
+                        " works for another organization.");
+            }
+        }
     }
 }

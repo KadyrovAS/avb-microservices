@@ -9,12 +9,6 @@ import org.springframework.web.client.RestTemplate;
 
 @SpringBootApplication
 public class ManagerApplication{
-    @Bean
-    @LoadBalanced
-    public RestTemplate restTemplate(RestTemplateBuilder restTemplateBuilder){
-        return restTemplateBuilder.build();
-    }
-
     public static void main(String[] args) {
         SpringApplication.run(ManagerApplication.class, args);
     }

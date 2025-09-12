@@ -9,7 +9,6 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.Arrays;
@@ -38,7 +37,6 @@ public class UserService{
     }
 
     public User[] getAllUsers() {
-        logger.info("getAllUsers");
         return restTemplate.getForObject(
                 URL_USERS,
                 User[].class
@@ -96,7 +94,6 @@ public class UserService{
     }
 
     public User editUser(User user) {
-        logger.info("Service editUser user: {}", user);
         User userOld = getUserById(user.getId());
 
         if (!user.getCompanyId().equals(userOld.getCompanyId())) {

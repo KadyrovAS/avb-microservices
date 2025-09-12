@@ -36,6 +36,13 @@ public class UserController{
         return ResponseEntity.ok(user);
     }
 
+    @PostMapping("/check")
+    public void checkUsers(
+            @RequestParam Integer companyId,
+            @RequestBody List<Integer> usersId){
+        service.checkUsers(companyId, usersId);
+    }
+
     @PostMapping
     public ResponseEntity<User> addUser(@RequestBody User user) {
         service.addUser(user);
