@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
-public class AbsenceError{
+public class AbsenceError {
 
     private String code;
     private String message;
@@ -13,7 +13,7 @@ public class AbsenceError{
         toParseJson(text);
     }
 
-    private void toParseJson(String text){
+    private void toParseJson(String text) {
         String[] entries = text.split(",");
         for (String entry : entries) {
             String[] keys = entry.split(":");
@@ -22,11 +22,11 @@ public class AbsenceError{
                         .replace("}", "")
                         .replace("\"", "");
             }
-            if (keys[0].equals("code")){
+            if (keys[0].equals("code")) {
                 this.code = keys[1];
-            }else if(keys[0].equals("message")){
+            } else if (keys[0].equals("message")) {
                 this.message = keys[1];
-            }else{
+            } else {
                 this.code = "404";
                 this.message = text;
             }

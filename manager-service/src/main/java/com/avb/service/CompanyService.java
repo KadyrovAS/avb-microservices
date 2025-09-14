@@ -14,7 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @Service
-public class CompanyService{
+public class CompanyService {
     private final String URL_Company = "http://companies/api";
     private final String URL_USERS = "http://users/api";
 
@@ -23,6 +23,12 @@ public class CompanyService{
     @Autowired
     private RestTemplate restTemplate;
 
+    /**
+     * Добавляет компанию в базу данных
+     *
+     * @param company
+     * @return
+     */
     public Company addCompany(Company company) {
         return restTemplate.postForObject(
                 URL_Company,
@@ -31,6 +37,11 @@ public class CompanyService{
         );
     }
 
+    /**
+     * Возвращает список всех компаний из базы данных
+     *
+     * @return
+     */
     public Company[] getAllCompanies() {
         return restTemplate.getForObject(
                 URL_Company,
@@ -38,20 +49,38 @@ public class CompanyService{
         );
     }
 
+    /**
+     * Возвращает компанию из базы данных по заданному id
+     *
+     * @param id
+     * @return
+     */
     public Company getCompanyById(Integer id) {
-            return restTemplate.getForObject(
-                    URL_Company + "/" + id,
-                    Company.class
-            );
+        return restTemplate.getForObject(
+                URL_Company + "/" + id,
+                Company.class
+        );
     }
 
+    /**
+     * Удаляет компанию из базы данных
+     *
+     * @param id
+     * @return
+     */
     public Company deleteCompanyById(Integer id) {
         Company company = getCompanyById(id);
-        restTemplate.delete(URL_USERS + "/company/" + id);
         restTemplate.delete(URL_Company + "/" + id);
         return company;
     }
 
+
+    /**
+     * Редактирует атрибуты компании в базе данных
+     *
+     * @param company
+     * @return Company
+     */
     public Company editCompany(Company company) {
         ResponseEntity<Company> response = restTemplate.exchange(
                 URL_Company,

@@ -1,5 +1,6 @@
 package com.avb.controller;
 
+import com.avb.model.Company;
 import com.avb.model.User;
 import com.avb.model.UserException;
 import com.avb.service.UserService;
@@ -13,20 +14,28 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-public class UserController{
+public class UserController {
     private static final Logger logger = LoggerFactory.getLogger(UserController.class);
     @Autowired
     private UserService service;
 
+    /**
+     * Возвращает список всех работников из базы данных
+     *
+     * @return
+     */
     @GetMapping
     public ResponseEntity<List<User>> getAllUsers() {
         List<User> users = service.findAllUsers();
-        if (users.size() == 0) {
-            throw new UserException("404", "There are no users in the database!");
-        }
         return ResponseEntity.ok(users);
     }
 
+    /**
+     * Возвращает работника из базы данных по заданному id
+     *
+     * @param id
+     * @return
+     */
     @GetMapping("{id}")
     public ResponseEntity<User> getUser(@PathVariable Integer id) {
         User user = service.findById(id);
@@ -36,35 +45,63 @@ public class UserController{
         return ResponseEntity.ok(user);
     }
 
+    /**
+     * Осуществляет проверку принадлежности работника к другой организации
+     *
+     * @param company
+     */
     @PostMapping("/check")
-    public void checkUsers(
-            @RequestParam Integer companyId,
-            @RequestBody List<Integer> usersId){
-        service.checkUsers(companyId, usersId);
+    public void checkUsers(@RequestBody Company company) {
+        service.checkUsers(company);
     }
 
+    /**
+     * Добавляет работника в базу данных
+     *
+     * @param user
+     * @return
+     */
     @PostMapping
     public ResponseEntity<User> addUser(@RequestBody User user) {
         service.addUser(user);
         return ResponseEntity.ok(user);
     }
 
+    /**
+     * Удаляет работника с заданным id из базы данных
+     *
+     * @param id
+     * @return
+     */
     @DeleteMapping("{id}")
     public ResponseEntity<User> deleteUser(@PathVariable int id) {
         User user = service.deleteUser(id);
         return ResponseEntity.ok(user);
     }
 
-    @DeleteMapping("/company/{id}")
-    public ResponseEntity<List<User>> deleteUsersWithCompany(@PathVariable Integer id) {
-        logger.info("@DeleteMapping id: {}", id);
-        List<User> users = service.deleteUsersWithCompany(id);
+    /**
+     * Удаляет работника из списков организации
+     *
+     * @param company
+     * @return
+     */
+    @DeleteMapping("/company")
+    public ResponseEntity<List<User>> deleteUsersWithCompany(@RequestBody Company company) {
+        logger.info("@DeleteMapping company: {}", company);
+        List<User> users = service.deleteUsersWithCompany(company);
         return ResponseEntity.ok(users);
     }
 
+    /**
+     * Редактирует атрибуты работника с заданным id
+     *
+     * @param user
+     * @return
+     */
     @PutMapping
     public ResponseEntity<User> editUser(@RequestBody User user) {
-        User us = service.edit(user);
-        return us == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(user);
+        logger.info("@PutMapping user: {}", user);
+        service.edit(user);
+        return ResponseEntity.ok(user);
     }
 }

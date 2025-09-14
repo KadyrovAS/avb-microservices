@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class CompanyError{
+public class CompanyError {
     private String code;
     private String message;
 
@@ -13,7 +13,12 @@ public class CompanyError{
         toParseJson(text);
     }
 
-    private void toParseJson(String text){
+    /**
+     * Парсит строку с ошибкой
+     *
+     * @param text
+     */
+    private void toParseJson(String text) {
         String[] entries = text.split(",");
         for (String entry : entries) {
             String[] keys = entry.split(":");
@@ -22,11 +27,11 @@ public class CompanyError{
                         .replace("}", "")
                         .replace("\"", "");
             }
-            if (keys[0].equals("code")){
+            if (keys[0].equals("code")) {
                 this.code = keys[1];
-            }else if(keys[0].equals("message")){
+            } else if (keys[0].equals("message")) {
                 this.message = keys[1];
-            }else{
+            } else {
                 this.code = "404";
                 this.message = text;
             }

@@ -10,12 +10,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
 @Table(name = "users")
-public class User{
+public class User {
     @Id
     @GeneratedValue
     private Integer id;
@@ -24,12 +23,4 @@ public class User{
     private String fam;
     private String phoneNumber;
     private Integer companyId;
-
-//    public Integer getId(){
-//        return this.id;
-//    }
-
-//    public Integer getCompanyId(){
-//        return this.companyId;
-//    }
 }

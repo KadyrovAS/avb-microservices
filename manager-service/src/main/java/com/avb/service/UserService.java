@@ -14,7 +14,7 @@ import org.springframework.web.client.RestTemplate;
 import java.util.Arrays;
 
 @Service
-public class UserService{
+public class UserService {
     private final String URL_USERS = "http://users/api";
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
 
@@ -24,18 +24,26 @@ public class UserService{
     @Autowired
     private CompanyService companyService;
 
+    /**
+     * Добавляет работника в базу данных
+     *
+     * @param user
+     * @return
+     */
     public User addUser(User user) {
-        Company company = companyService.getCompanyById(user.getCompanyId());
         user = restTemplate.postForObject(
                 URL_USERS,
                 user,
                 User.class
         );
-
-        addUserToCompany(company, user);
         return user;
     }
 
+    /**
+     * Возвращает всех работников, зарегистрированных в базе данных
+     *
+     * @return
+     */
     public User[] getAllUsers() {
         return restTemplate.getForObject(
                 URL_USERS,
@@ -43,6 +51,13 @@ public class UserService{
         );
     }
 
+
+    /**
+     * Возвращает работника из базы данных с заданным id
+     *
+     * @param id
+     * @return User
+     */
     public User getUserById(Integer id) {
         return restTemplate.getForObject(
                 URL_USERS + "/" + id,
@@ -50,6 +65,13 @@ public class UserService{
         );
     }
 
+
+    /**
+     * Удаляет работника из базы данных с заданным id
+     *
+     * @param id
+     * @return
+     */
     public User deleteUserById(Integer id) {
         User user = getUserById(id);
         restTemplate.delete(URL_USERS + "/" + id);
@@ -57,6 +79,11 @@ public class UserService{
         return user;
     }
 
+    /**
+     * Удаляет работника из списков организации
+     *
+     * @param user
+     */
     private void deleteUserFromCompany(User user) {
         Company company = companyService.getCompanyById(user.getCompanyId());
         Integer[] usersId = company.getUsersId();
@@ -68,39 +95,43 @@ public class UserService{
         companyService.editCompany(company);
     }
 
-    private void addUserToCompany(User user) {
-        Integer companyId = user.getCompanyId();
-        Company company = companyService.getCompanyById(companyId);
+//    private void addUserToCompany(User user) {
+//        Integer companyId = user.getCompanyId();
+//        Company company = companyService.getCompanyById(companyId);
+//
+//        addUserToCompany(company, user);
+//    }
 
-        addUserToCompany(company, user);
-    }
+    /**
+     * Добавляет работника в списки организации
+     * @param user
+     */
 
-    private void addUserToCompany(Company company, User user) {
-        for (Integer id : company.getUsersId()) {
-            if (id == user.getId()) {
-                return;
-            }
-        }
+//    private void addUserToCompany(Company company, User user) {
+//        for (Integer id : company.getUsersId()) {
+//            if (id == user.getId()) {
+//                return;
+//            }
+//        }
+//
+//        Integer[] usersIdOld = company.getUsersId();
+//        Integer[] usersId = new Integer[usersIdOld.length + 1];
+//        for (int i = 0; i < usersId.length - 1; i++) {
+//            usersId[i] = usersIdOld[i];
+//        }
+//        usersId[usersIdOld.length] = user.getId();
+//
+//        company.setUsersId(usersId);
+//        companyService.editCompany(company);
+//    }
 
-        Integer[] usersIdOld = company.getUsersId();
-        Integer[] usersId = new Integer[usersIdOld.length + 1];
-        for (int i = 0; i < usersId.length - 1; i++) {
-            usersId[i] = usersIdOld[i];
-        }
-        usersId[usersIdOld.length] = user.getId();
-
-        company.setUsersId(usersId);
-        companyService.editCompany(company);
-    }
-
+    /**
+     * Редактирует атрибуты работника в базе данных
+     *
+     * @param user
+     * @return
+     */
     public User editUser(User user) {
-        User userOld = getUserById(user.getId());
-
-        if (!user.getCompanyId().equals(userOld.getCompanyId())) {
-            deleteUserFromCompany(userOld);
-            addUserToCompany(user);
-        }
-
         ResponseEntity<User> response = restTemplate.exchange(
                 URL_USERS,
                 HttpMethod.PUT,
