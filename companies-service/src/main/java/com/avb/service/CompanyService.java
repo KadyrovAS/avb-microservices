@@ -195,7 +195,7 @@ public class CompanyService {
     }
 
     /**
-     * Удаляет работника из выбранной организации
+     * Удаляет id работника из массива id выбранной организации
      *
      * @param usersId
      * @param idUser
@@ -222,4 +222,5 @@ public class CompanyService {
         listUsersId.add(idUser);
         return listUsersId.toArray(new Integer[0]);
     }
+
 }

@@ -100,4 +100,5 @@ public class CompanyController {
     public void addUser(@RequestBody User user) {
         service.addUser(user);
     }
+
 }

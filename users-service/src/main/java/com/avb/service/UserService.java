@@ -68,13 +68,20 @@ public class UserService {
         if (user.getCompanyId() == null) {
             user.setCompanyId(0);
         }
-        restTemplate.postForObject(
-                URL_Company + "/addUser",
-                user,
-                User.class
-        );
 
-        repository.save(user);
+        if (user.getCompanyId() != 0) {
+            restTemplate.getForObject(
+                    URL_Company + "/" + user.getCompanyId(),
+                    Company.class
+            );
+        }
+            user = repository.save(user);
+
+            restTemplate.postForObject(
+                    URL_Company + "/addUser",
+                    user,
+                    User.class
+            );
     }
 
     /**
@@ -85,11 +92,22 @@ public class UserService {
      */
     public User deleteUser(Integer id) {
         Optional<User> userOptional = repository.findById(id);
-        if (userOptional.isPresent()) {
-            repository.deleteById(id);
-            return userOptional.get();
+        if (userOptional.isEmpty()) {
+            throw new UserException("404", "There is no user with id = " + id + "  in the database!");
         }
-        throw new UserException("404", "There is no user with id = " + id + "  in the database!");
+
+        Map<String, Integer> idTransfer = new HashMap<>();
+        idTransfer.put("idCompanyFrom", userOptional.get().getCompanyId());
+        idTransfer.put("idCompanyTo", 0);
+        idTransfer.put("idUser", userOptional.get().getId());
+        restTemplate.postForObject(
+                URL_Company + "/transferUser",
+                idTransfer,
+                HashMap.class
+        );
+
+        repository.deleteById(id);
+        return userOptional.get();
     }
 
     /**
