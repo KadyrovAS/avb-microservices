@@ -5,14 +5,19 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class UserError {
+public class AVBError{
     private String code;
     private String message;
 
-    public UserError(String text) {
+    public AVBError(String text) {
         toParseJson(text);
     }
 
+    /**
+     * Парсит строку с ошибкой
+     *
+     * @param text
+     */
     private void toParseJson(String text) {
         String[] entries = text.split(",");
         for (String entry : entries) {

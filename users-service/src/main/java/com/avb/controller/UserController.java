@@ -1,8 +1,8 @@
 package com.avb.controller;
 
+import com.avb.model.AVBException;
 import com.avb.model.Company;
 import com.avb.model.User;
-import com.avb.model.UserException;
 import com.avb.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,7 +40,7 @@ public class UserController {
     public ResponseEntity<User> getUser(@PathVariable Integer id) {
         User user = service.findById(id);
         if (user == null) {
-            throw new UserException("404", "There is no user with id = " + id + "  in the database!");
+            throw new AVBException("404", "There is no user with id = " + id + "  in the database!");
         }
         return ResponseEntity.ok(user);
     }

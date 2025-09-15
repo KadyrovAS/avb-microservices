@@ -1,7 +1,7 @@
 package com.avb.controller;
 
 import com.avb.model.Company;
-import com.avb.model.CompanyException;
+import com.avb.model.AVBException;
 import com.avb.model.User;
 import com.avb.service.CompanyService;
 import org.slf4j.Logger;
@@ -30,7 +30,7 @@ public class CompanyController {
         logger.info("@GetMapping findAllCompanies...");
         List<Company> companies = service.findAllCompanies();
         if (companies.isEmpty()) {
-            throw new CompanyException("404", "There are no companies in the database!");
+            throw new AVBException("404", "There are no companies in the database!");
         }
         return ResponseEntity.ok(companies);
     }
@@ -45,7 +45,7 @@ public class CompanyController {
     public ResponseEntity<Company> getCompany(@PathVariable Integer id) {
         Company company = service.findById(id);
         if (company == null) {
-            throw new CompanyException("404", "There is no company with id = " + id + "  in the database!");
+            throw new AVBException("404", "There is no company with id = " + id + "  in the database!");
         }
         return ResponseEntity.ok(company);
     }

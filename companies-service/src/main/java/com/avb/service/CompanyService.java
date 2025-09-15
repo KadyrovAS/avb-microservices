@@ -1,7 +1,7 @@
 package com.avb.service;
 
 import com.avb.model.Company;
-import com.avb.model.CompanyException;
+import com.avb.model.AVBException;
 import com.avb.model.User;
 import com.avb.repository.CompanyRepo;
 import org.slf4j.Logger;
@@ -49,7 +49,7 @@ public class CompanyService {
         if (company.getId() != null) {
             Company companyInDataBase = findById(company.getId());
             if (companyInDataBase != null) {
-                throw new CompanyException("403",
+                throw new AVBException("403",
                         "The operation was rejected! The company with id = " +
                                 company.getId() +
                                 " is already registered in the database!");
@@ -72,7 +72,7 @@ public class CompanyService {
     public Company deleteCompany(Integer id) {
         Optional<Company> companyOptional = repository.findById(id);
         if (companyOptional.isEmpty()) {
-            throw new CompanyException("404", "There is no company with id = " + id + "  in the database!");
+            throw new AVBException("404", "There is no company with id = " + id + "  in the database!");
         }
         restTemplate.exchange(
                 URL_USERS + "/company",
@@ -92,17 +92,17 @@ public class CompanyService {
     public Company editCompany(Company company) {
 
         if (company.getId() == null) {
-            throw new CompanyException("404", "There is no company with id = null in the database!");
+            throw new AVBException("404", "There is no company with id = null in the database!");
         }
 
         Company companyRepo = findById(company.getId());
         if (companyRepo == null) {
-            throw new CompanyException("404", "There is no company with id = " +
+            throw new AVBException("404", "There is no company with id = " +
                     company.getId() +
                     " in the database!");
         }
         if (company.getUsersId().length != companyRepo.getUsersId().length) {
-            throw new CompanyException("403",
+            throw new AVBException("403",
                     "It is unacceptable to change the list of employees in this operation.");
         }
         checkUsers(company);
@@ -139,7 +139,7 @@ public class CompanyService {
         if (idCompanyFrom != 0) {
             companyFrom = findById(idCompanyFrom);
             if (companyFrom == null) {
-                throw new CompanyException("404", "There is no company with id = " +
+                throw new AVBException("404", "There is no company with id = " +
                         idCompanyFrom +
                         " in the database!");
             }
@@ -148,7 +148,7 @@ public class CompanyService {
         if (idCompanyTo != 0) {
             companyTo = findById(idCompanyTo);
             if (companyTo == null) {
-                throw new CompanyException("404", "There is no company with id = " +
+                throw new AVBException("404", "There is no company with id = " +
                         idCompanyTo +
                         " in the database!");
             }
@@ -184,7 +184,7 @@ public class CompanyService {
 
         Company company = findById(user.getCompanyId());
         if (company == null) {
-            throw new CompanyException("404", "There is no company with id = " +
+            throw new AVBException("404", "There is no company with id = " +
                     user.getCompanyId() +
                     " in the database!");
         }
